@@ -1,6 +1,6 @@
 # 라이브 채팅 번역기
 
-[English](README.md)
+[English](README.md) | 한국어 | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Bahasa Indonesia](README.id.md)
 
 ![예시 채팅을 한국어로 번역하고 답변을 한글 발음으로 보여주는 화면](docs/demo-ko.gif)
 

@@ -1,6 +1,6 @@
 # Live Chat Translator
 
-[한국어](README.ko.md)
+English | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Bahasa Indonesia](README.id.md)
 
 Read live chat in your language, then answer out loud in theirs. Chat from TikTok, YouTube, Twitch and CHZZK lands on one screen, translated, with three short replies spelled out so you can say them.
 
