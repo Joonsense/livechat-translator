@@ -1,0 +1,108 @@
+/* 답변은 내 언어의 뜻을 먼저 읽고 고른다. 뜻은 어느 화면에서나 또렷하게 보이고, 소리 낼 말은 그 아래에 둔다. */
+#answers .ans .mean{display:block;font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.02em;color:inherit;text-align:left}
+#answers .ans[aria-pressed=false] .say{font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin-top:4px;text-align:left}
+#answers .ans[aria-pressed=false] .orig{font-size:16px;color:var(--dim)}
+#answers .ans[aria-pressed=true] .mean{font-size:22px;margin-bottom:8px}#answers .ans .say{text-align:left}
+@media(max-height:820px){#answers .ans .mean{font-size:20px}#answers .ans[aria-pressed=false] .say{font-size:18px;margin-top:2px}#answers .ans[aria-pressed=true] .mean{font-size:18px;margin-bottom:4px}}
+/* 닉네임의 한글 소리 */
+.who .nick,.tiny .nick{color:var(--dim);font-weight:600;white-space:nowrap}
+/* 공유, 팔로우 안내는 흐린 한 줄로 작게 둔다 */
+.msg.tiny{display:block;padding:2px 20px 2px 60px;min-height:0;cursor:default;border:0;background:none;box-shadow:none}
+.msg.tiny p{margin:0;font-size:12px;line-height:1.5;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msg.tiny .nick{margin:0 4px;font-weight:500}
+[data-concept="3"] .msg.tiny{padding:2px 16px;margin-bottom:6px}
+/* 채팅 한 줄 보기: 닉네임, 뜻, 원문. 고른 채팅과 선물은 전부 펼친다. 나라별 칸은 좁아서 그대로 둔다 */
+@media(min-width:681px){
+body:not([data-concept="3"]) .msg.chat:not(.on){padding-top:7px;padding-bottom:7px;align-items:center}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body{display:flex;align-items:baseline;gap:12px;min-width:0}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>p{display:block;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body:not([data-concept="3"]) .msg.chat:not(.on) .who{display:flex;flex:0 1 auto;max-width:42%;flex-wrap:nowrap;gap:6px}
+.msg.chat:not(.on) .who>*{flex:none}body:not([data-concept="3"]) .msg.chat:not(.on) .who b{flex:0 1 auto;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not([data-concept="3"]) .msg.chat:not(.on) .who time{display:none}
+body:not([data-concept="3"]) .msg.chat:not(.on) .ko{flex:0 1 auto;font-size:19px;line-height:1.4}
+body:not([data-concept="3"]) .msg.chat:not(.on) .src{flex:0 3 auto}
+/* 답변 한 줄 보기: 번호, 뜻, 읽을 말 */
+body:not([data-concept="3"]) #answers:not(.picked):has(.ans){display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-rows:auto;gap:6px}
+body:not([data-concept="3"]) #answers:not(.picked) .ans{display:flex;align-items:center;gap:14px;height:auto;min-height:44px;padding:6px 12px;text-align:left}
+body:not([data-concept="3"]) #answers:not(.picked) .ans kbd{width:28px;height:28px;font-size:15px;flex:none;margin:0}
+body:not([data-concept="3"]) #answers:not(.picked) .ans>span{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .mean{flex:0 1 auto;font-size:20px}body:not([data-concept="3"]) #answers:not(.picked) .ans .say{flex:0 1 auto;font-size:18px}body:not([data-concept="3"]) #answers:not(.picked) .ans .orig{flex:0 4 auto;font-size:14px}
+}
+/* 한 줄 보기에서 자리가 모자라면 원문부터 줄인다. 뜻은 자르지 않고, 길 때만 다음 줄로 넘긴다 */
+@media(min-width:681px){
+body:not([data-concept="3"]) .msg.chat:not(.on) .who{flex:none;max-width:36%}
+body:not([data-concept="3"]) .msg.chat:not(.on) .who .lng span:not(:first-child){display:none}
+body:not([data-concept="3"]) .msg.chat:not(.on) .who .nick{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;min-width:2.5em}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>.ko{white-space:normal;overflow-wrap:anywhere;font-size:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;flex:0 1 auto}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>.src{flex:1 1 0}
+body:not([data-concept="3"]) .msg.chat:not(.on) .again{flex:none;margin:0;white-space:nowrap;font-size:13px}
+}
+@media(min-width:681px){
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>p.who{display:flex;align-items:center;gap:8px}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .mean,body:not([data-concept="3"]) #answers:not(.picked) .ans .say{white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:18px}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .say{font-size:17px}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .orig{flex:1 1 0}
+}
+/* 답변 칸의 높이는 고정한다. 답변이 한 줄이든 두 줄이든 누를 자리가 움직이지 않는다 */
+@media(min-width:681px){
+body:not([data-concept="3"]) #answers:not(.picked):has(.ans){grid-auto-rows:64px;align-content:start}
+body:not([data-concept="3"]) #answers:not(.picked) .ans{height:64px;min-height:0;overflow:hidden}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .mean,body:not([data-concept="3"]) #answers:not(.picked) .ans .say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
+}
+/* 한 줄 보기에서도 보낸 시각은 줄 끝에 늘 보인다. 시각, 원문, 언어 이름은 설정의 '화면'을 따른다 */
+@media(min-width:681px){
+body:not([data-concept="3"]) #feed{container:chats/inline-size}
+body:not([data-concept="3"]) .msg.chat:not(.on){position:relative}
+body:not([data-concept="3"]):not([data-lang="0"]) .msg.chat:not(.on) .who .lng span:not(:first-child){display:inline}
+body[data-src="0"]:not([data-concept="3"]) .msg.chat:not(.on) .body>.ko+.src{display:none}
+body:not([data-concept="3"]) .msg.chat:not(.on) .who .lng{flex:none}
+}
+@container chats (min-width:600px){
+body:not([data-concept="3"]) .msg.chat:not(.on) .who{max-width:46%}
+body:not([data-concept="3"]):not([data-time="0"]) .msg.chat:not(.on) .body{padding-inline-end:52px}
+body:not([data-concept="3"]):not([data-time="0"]) .msg.chat:not(.on) .who time{display:block;position:absolute;inset-inline-end:20px;margin:0}
+body:not([data-concept="3"]):not([data-time="0"]) .msg.chat:not(.on) .body:lang(en){padding-inline-end:80px} /* 12:45 PM */
+}
+/* 검은 선물 줄 위에 떠도 단추가 묻히지 않는다 */
+#jump{outline:2px solid var(--bg)}
+/* 채팅 칸이 좁으면 이름 줄과 글 줄로 나눈다. 국기가 잘리거나 원문이 한 글자만 남지 않는다 */
+@container chats (max-width:599.98px){
+body:not([data-concept="3"]) .msg.chat:not(.on){align-items:start}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body{flex-wrap:wrap;gap:0 10px}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>p.who{flex:1 0 100%;max-width:100%}
+body:not([data-concept="3"]):not([data-time="0"]) .msg.chat:not(.on) .who time{display:block;flex:none}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>.ko{flex:0 1 auto;max-width:100%}
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>.src{flex:1 1 90px}
+}
+/* 좁은 창에서는 긴 답이 겹치거나 잘리지 않게 뜻과 읽을 말을 두 줄까지 보여 준다. 누르면 전부 펼쳐진다 */
+@media(max-width:680px){
+#answers:not(.picked) .ans.long .mean,#answers:not(.picked) .ans.long .say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:18px;line-height:1.3;flex:none}
+#answers:not(.picked) .ans.long .orig{display:none}
+}
+/* 상대가 쓴 말과 상대 언어로 된 답을 또렷하게 보여 준다. 긴 답에서도 원문을 숨기지 않는다 */
+.msg .body>.src{color:var(--ink);opacity:.82;font-size:16px}
+#answers .ans .orig,#answers .ans[aria-pressed=false] .orig{color:var(--ink);opacity:.85}
+@media(min-width:681px){
+body:not([data-concept="3"]) #answers:not(.picked) .ans:has(.orig)>span{flex:1 1 0}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .orig{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
+}
+@media(max-width:680px){
+#answers:not(.picked) .ans.long .orig{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* 한 줄 보기에서 원문이 잘리지 않게 여러 줄로 넘긴다. 답변도 뜻, 읽을 말, 상대 언어를 여러 줄로 보여 준다 */
+@media(min-width:681px){
+body:not([data-concept="3"]) .msg.chat:not(.on) .body>.ko+.src{flex:1 1 0;min-width:120px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.35}
+body[data-src="0"]:not([data-concept="3"]) .msg.chat:not(.on) .body>.ko+.src{display:none}
+body:not([data-concept="3"]) #answers:not(.picked):has(.ans){grid-auto-rows:auto}
+body:not([data-concept="3"]) #answers:not(.picked) .ans{height:auto;min-height:64px}
+body:not([data-concept="3"]) #answers:not(.picked) .ans .mean,body:not([data-concept="3"]) #answers:not(.picked) .ans .say,body:not([data-concept="3"]) #answers:not(.picked) .ans .orig{-webkit-line-clamp:7;font-size:16px}
+}
+/* 답변 칸이 좁으면 뜻, 읽을 말, 상대 언어를 위아래로 놓아 잘리지 않게 한다 */
+@media(min-width:681px) and (max-width:1200px){
+body:not([data-concept="3"]) #answers:not(.picked) .ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-content:center}
+body:not([data-concept="3"]) #answers:not(.picked) .ans kbd{grid-row:1/4}
+}
+@media(max-width:680px){
+#answers:not(.picked) .ans{height:auto;min-height:var(--slot)}
+#answers:not(.picked) .ans.long .mean,#answers:not(.picked) .ans.long .say{display:block;overflow:visible;font-size:17px}
+#answers:not(.picked) .ans.long .orig{white-space:normal;overflow:visible}
+}

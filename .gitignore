@@ -1,0 +1,11 @@
+node_modules/
+config.local.json
+data/
+*.log
+.DS_Store
+.build/
+dist/
+public/brand/chzzk.png
+public/brand/soop.png
+evidence/*
+!evidence/.gitkeep

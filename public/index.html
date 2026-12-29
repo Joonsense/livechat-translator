@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko" data-my="ko"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-t="app.title"></title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/c1.css"><link rel="stylesheet" href="/css/c2.css"><link rel="stylesheet" href="/css/c3.css"><link rel="stylesheet" href="/css/gifts.css"><link rel="stylesheet" href="/css/lang.css"><link rel="stylesheet" href="/css/answers.css"><link rel="stylesheet" href="/css/welcome.css"></head>
+<body data-concept="1" data-view="live">
+<header class="top"><h1 id="name" data-t="app.title"></h1><nav data-t-label="nav.label"><button data-view="live" data-t="nav.live"></button><button data-view="gift" data-t="nav.gift"></button><button data-view="stats" data-t="nav.stats"></button><button data-view="me" data-t="nav.me"></button><button data-view="set" data-t="nav.set"></button></nav><div id="small" aria-live="polite"></div><p id="status" role="status"></p><button id="golink" class="btn" data-t="connect.go" hidden></button></header>
+<main id="live">
+ <section class="stream" data-t-label="feed.label"><div id="filters" role="group" data-t-label="filter.label"></div><div id="feed" tabindex="-1"></div><button id="jump" data-t="jump" hidden></button></section>
+ <section class="prompt" data-t-label="read.label"><div class="pbar"><div class="seg" role="group" data-t-label="read.lang"><button data-mode="native" data-t="read.native"></button><button data-mode="easy" data-t="read.easy"></button></div><button id="setsw" data-t-w="read.ready read.mine" hidden></button></div><div id="ask"></div><div id="answers"></div></section>
+ <section class="gifts" data-t-label="gift.title"><div class="ghead"><h2 data-t="gift.title"></h2><div id="sums"></div></div><ol id="gifts"></ol></section>
+</main>
+<main id="gift" hidden></main><main id="stats" hidden></main><main id="me" hidden></main><main id="set" hidden></main><main id="welcome" hidden></main>
+<div id="takeover" aria-live="polite"><div id="big"></div></div><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script type="module" src="/js/app.js"></script></body></html>

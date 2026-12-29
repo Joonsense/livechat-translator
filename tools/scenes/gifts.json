@@ -1,0 +1,10 @@
+[
+  { "at": 1900, "type": "youtube", "chatname": "Maria L", "chatmessage": "This looks so good", "hasDonation": "$5.00" },
+  { "at": 1950, "type": "tiktok", "chatname": "rizky_jkt", "chatmessage": "Love from Jakarta", "hasDonation": "50 coins" },
+  { "at": 2000, "type": "chzzk", "chatname": "치즈왕", "chatmessage": "화이팅입니다!", "hasDonation": "1,000 치즈" },
+  { "at": 2050, "type": "twitch", "chatname": "mike_nyc", "chatmessage": "This looks so good", "hasDonation": "300 bits" },
+  { "at": 2300, "type": "youtube", "chatname": "Maria L", "chatmessage": "This looks so good", "hasDonation": "$5.00" },
+  { "at": 2600, "type": "youtube", "chatname": "Maria L", "chatmessage": "This looks so good", "hasDonation": "$5.00" },
+  { "at": 2700, "type": "tiktok", "chatname": "rizky_jkt", "chatmessage": "Love from Jakarta", "hasDonation": "50 coins" },
+  { "at": 2800, "type": "twitch", "chatname": "lena_v", "chatmessage": "", "event": "new_follower" }
+]

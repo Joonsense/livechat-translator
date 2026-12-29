@@ -1,0 +1,21 @@
+/* 언어마다 달라지는 것만 둔다. 한국어 화면은 이 파일이 없을 때와 똑같다. */
+/* 일본어와 중국어는 띄어 쓰지 않으므로 낱말 안에서도 줄을 바꾼다. 단추는 한 줄로 둔다. */
+html:lang(ja) body{font-family:Pretendard,"Hiragino Sans","Noto Sans JP",sans-serif;word-break:normal;line-break:strict}html:lang(zh) body{font-family:Pretendard,"PingFang SC","Noto Sans SC",sans-serif;word-break:normal}
+.top nav button,.seg button,.inline button,.btn,.primary{white-space:nowrap}
+.screen li>div:first-child{flex:1 1 300px}
+/* 한국어보다 긴 이름이 표와 단추 밖으로 나가지 않게 한다. */
+time{white-space:nowrap}html:lang(en) .log li:not(.day){grid-template-columns:62px 24px minmax(0,1fr) auto}
+html:not(:lang(ko)) .cmp .lab{white-space:normal;line-height:1.3}html:not(:lang(ko)) .cmp :is(thead th+th,td){width:76px}
+@media(max-width:1100px){html:not(:lang(ko)) [data-concept="3"] .pbar .seg button{padding:6px 8px;font-size:14px}}
+
+/* 오른쪽부터 읽는 언어. 문장은 그 문장의 방향대로 읽히고, 자리만 오른쪽에 맞춘다. */
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(svg,svg *){unicode-bidi:plaintext}[dir=rtl] svg{direction:ltr}
+[dir=rtl] :is(.ko,.src,.orig,.person,input,textarea){text-align:right}[dir=rtl] .cmp th{text-align:right}[dir=rtl] :is(.bars b,.tbl b,.cmp thead th+th,.cmp td,.given li b,.sumsof){text-align:left}
+[dir=rtl] :is(#status,.who time,.did,.sbar .btn,.askwho .want){margin-left:0;margin-right:auto}[dir=rtl] .did+time{margin-right:0}[dir=rtl] .sbar.who1 .btn{margin:0 0 0 8px}
+[dir=rtl] select{padding-right:18px;padding-left:40px;background-position:16px 52%,22px 52%}[dir=rtl] #me select{padding:13.5px 15.5px 13.5px 40px}
+[dir=rtl] .steps li{padding-left:0;padding-right:34px}[dir=rtl] .conn .steps li{padding:0 34px 13px 0}[dir=rtl] .steps li::before{left:auto;right:0}
+[dir=rtl] #filters button{padding:5px 6px 5px 12px}[dir=rtl] #filters .skipn{padding:5px 14px}[dir=rtl] .tryq button{padding:7px 8px 7px 14px}[dir=rtl] .note{padding:8px 10px 8px 22px}[dir=rtl] .times{margin-left:0;margin-right:.35em}[dir=rtl] .track i{border-radius:4px 0 0 4px}
+[dir=rtl] .morep summary::before{rotate:135deg}[dir=rtl] .morep[open] summary::before{rotate:45deg}
+[dir=rtl] [data-concept="1"] .stream{border-right:0;border-left:1px solid var(--line)}[dir=rtl] [data-concept="1"] #takeover{inset:118px 0 auto auto}
+[dir=rtl] [data-concept="2"] .stream{border-radius:0 28px 0 0}[dir=rtl] [data-concept="2"] #takeover{inset:128px auto auto 0}
+[dir=rtl] [data-concept="3"] .msg,[dir=rtl] body[data-concept="3"] .msg.gift{border-radius:20px 4px 20px 20px}[dir=rtl] [data-concept="3"] .msg>.pf{right:auto;left:12px}[dir=rtl] [data-concept="3"] .who{padding-right:0;padding-left:30px}[dir=rtl] [data-concept="3"] .gifts{padding:50px 10px 16px 28px}[dir=rtl] [data-concept="3"] #takeover{inset:118px 0 auto 250px}

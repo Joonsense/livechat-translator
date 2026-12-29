@@ -1,0 +1,19 @@
+/* 시작 화면과 설정의 목차. 색과 모양은 base.css의 변수와 기존 단추를 그대로 쓴다. */
+[data-view=welcome] .top :is(nav,#status,#small){visibility:hidden}
+#welcome:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;padding:0 28px}
+#welcome>div{width:100%;max-width:980px;margin-inline:auto}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 20px}
+.wbody{overflow-y:auto;padding:12px 6px 28px}.wbody>*{margin-inline:-6px}
+.wbody h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-bottom:6px;outline:0}.wbody h3{font-size:18px;font-weight:750;margin:32px 0 8px}
+.wform{display:grid;gap:26px;max-width:520px;margin-top:32px}.wform span{display:block;font-weight:700;margin-bottom:8px}.wform small{display:block;margin-top:8px;font-size:14px;color:var(--dim)}
+.wform select{width:100%;border-radius:12px;padding:13.5px 40px 13.5px 15.5px}.wform option{background:var(--bg);color:var(--ink)}[dir=rtl] .wform select{padding:13.5px 15.5px 13.5px 40px}
+.wbody .tryq{margin:24px 0 28px}.wbody .tryq .pf{width:24px;height:24px}.wbody .concepts{margin-top:28px;padding:0 6px}
+.wend{display:flex;justify-content:flex-end;gap:12px;padding:16px 0 24px;border-top:1px solid var(--line)}.wend .primary{padding:12px 28px}
+.pull{margin-top:12px}.pull dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;margin-top:12px}.pull dd{font-weight:700}
+.pull pre{margin-top:14px;max-width:620px;padding:14px 16px;border-radius:12px;background:var(--soft);font:600 15px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;user-select:all}.pull .inline{flex-wrap:wrap}
+
+#set:not([hidden]){display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 40px;align-content:start}
+.toc{position:sticky;top:0;align-self:start;display:grid;gap:2px;margin:12px 0 0 -14px}.toc button{padding:9px 14px;border-radius:12px;font-weight:650;color:var(--dim)}.toc button:hover{color:var(--ink)}.toc [aria-current=page]{color:var(--ink);background:var(--soft)}
+[dir=rtl] .toc{margin:12px -14px 0 0}
+@media(max-width:800px){#set:not([hidden]){grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;flex-wrap:wrap}}
+@media(max-width:680px){#welcome:not([hidden]){padding:0 16px}.wtop{flex-wrap:wrap}.wbody h2{font-size:26px}}

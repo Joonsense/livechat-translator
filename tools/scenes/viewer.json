@@ -1,0 +1,8 @@
+[
+  { "at": 600, "type": "tiktok", "chatname": "putri.ayu", "chatmessage": "Bang, lagi makan apa?" },
+  { "at": 620, "type": "tiktok", "chatname": "putri.ayu", "chatmessage": "", "hasDonation": "1,250 coins" },
+  { "at": 900, "post": "/api/broadcast" },
+  { "at": 950, "type": "tiktok", "chatname": "putri.ayu", "chatmessage": "Halo bang, apa kabar?" },
+  { "at": 2300, "type": "youtube", "chatname": "Анна", "chatmessage": "Привет из Москвы! Как дела?" },
+  { "at": 2400, "type": "twitch", "chatname": "mike_nyc", "chatmessage": "This looks so good" }
+]

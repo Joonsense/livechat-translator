@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { DB, parseAmount } from '../server/db.mjs';
+const msg = (id, ts, o = {}) => ({ id, ts, platform: 'tiktok', name: 'a', lang: 'id', kind: 'chat', text: 'x', ko: '먹어요', amount: '', ...o });
+test('선물 양과 단위', () => { assert.deepEqual(parseAmount('1,000 치즈'), [1000, '치즈']); assert.deepEqual(parseAmount('$5.00'), [5, '$']); assert.deepEqual(parseAmount('선물'), [null, '']); });
+test('1시간 넘게 조용하면 새 방송, 다시 온 사람을 센다', () => { const d = new DB(null), t = 1e12; d.add(msg('1', t)); d.add(msg('2', t + 60e3)); d.add(msg('3', t + 9e6)); d.add(msg('4', t + 9e6 + 1, { name: 'b', kind: 'gift', amount: '50 coins' })); assert.equal(d.broadcasts().length, 2); const s = d.stats(2); assert.equal(s.total.back, 1); assert.equal(s.total.people, 2); assert.deepEqual([s.gifts[0].sum, s.gifts[0].unit], [50, 'coins']); assert.equal(d.stats(0).total.chats, 3); });
+test('CSV는 수식을 막는다', () => { const d = new DB(null); d.add(msg('1', 1e12, { text: '=HYPERLINK("x")' })); assert.match(d.csv(0), /"'=HYPERLINK\(""x""\)"/); });
+test('전체 삭제', () => { const d = new DB(null); d.add(msg('1', 1e12)); d.wipe(); assert.equal(d.stats(0).total.people, 0); });

@@ -1,0 +1,20 @@
+{
+  "name": "livechat-translator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "demo": "DEMO=1 node server/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pinyin-pro": "^3.29.5",
+    "ws": "^8.18.0"
+  },
+  "license": "AGPL-3.0-only",
+  "description": "Read live chat in your language and answer out loud in theirs. Runs on a local model.",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
